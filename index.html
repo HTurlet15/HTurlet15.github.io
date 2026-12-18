@@ -290,6 +290,11 @@ ul{list-style:none;margin:0;padding:0}
 .vi .sl0 .pl{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--green)}
 @media (max-width:760px),(hover:none){.vi .sl0 .pvs{display:none}}
 @media (max-width:760px){.vi .sl0 .sn{gap:10px 20px}}
+/* phones held upright: the home fits one screen and does not scroll (no "Currently" cards there).
+   svh = the height with the address bar shown, so nothing hides behind it. Short or sideways screens keep scrolling. */
+@media (max-width:760px) and (min-height:520px){
+ body.home{padding-bottom:0;height:100svh;overflow:hidden;overscroll-behavior:none}
+ body.home .vi .world{height:100svh;min-height:0}}
 
 /* ============ inner pages ============ */
 .pfld{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;display:none}
@@ -473,7 +478,7 @@ a.hv>.slh::before{transform:translate(calc(-50% - .2em),-50%) rotate(90deg);heig
 <script>var DK=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
 (function(){
 var sw=document.querySelectorAll('.sw button'),views={a:'va',b:'vb','1':'v1','2':'v2','i':'vi','h':'vh','s':'vs'},field=null,swd=document.querySelector('.swd');
-function show(k){var prev=document.querySelector('.v.on'),py=window.scrollY||0,pv=document.querySelector('.vp[data-v="'+k+'"]');if(!pv&&(!views[k]||!document.getElementById(views[k])))k='s';
+function show(k){var prev=document.querySelector('.v.on'),py=window.scrollY||0,pv=document.querySelector('.vp[data-v="'+k+'"]');if(!pv&&(!views[k]||!document.getElementById(views[k])))k='s';document.body.classList.toggle('home',k==='s');
  document.querySelectorAll('.vp').forEach(function(el){el.classList.toggle('on',el===pv)});if(typeof pageField==='function')pageField(!!pv,k.indexOf('/')>0?.6:1);
  if(pv){var nb=pv.querySelector('.pn'),na=nb&&nb.querySelector('a.on');if(nb&&na&&nb.scrollWidth>nb.clientWidth+2)nb.scrollLeft=Math.max(0,na.offsetLeft-(nb.clientWidth-na.offsetWidth)/2)}
  for(var v in views){var el=document.getElementById(views[v]);if(el)el.classList.toggle('on',v===k);}

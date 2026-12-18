@@ -287,7 +287,7 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:760px){.vi .sl0 .sn{gap:10px 20px}}
 
 /* ============ inner pages ============ */
-.pfld{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:none}
+.pfld{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;display:none}
 body.inpage .pfld{display:block}
 .vp{position:relative;z-index:1}
 .vp .ph{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:26px clamp(20px,4vw,40px) 22px;position:relative}
@@ -947,8 +947,11 @@ requestAnimationFrame(loop);
 
 /* inner pages: Bauhaus shapes that float and wander, behind the content */
 var pf={c:document.querySelector('.pfld'),S:[],on:false,dim:1};
-function pfSize(){var c=pf.c;if(!c)return;var dpr=Math.min(2,window.devicePixelRatio||1);pf.W=innerWidth;pf.H=innerHeight;c.width=pf.W*dpr;c.height=pf.H*dpr;
- pf.x=c.getContext('2d');pf.x.setTransform(dpr,0,0,dpr,0,0);
+/* phones: the address bar shows and hides while scrolling, which changes the window height.
+   Size the canvas once to the tallest viewport and never redraw the shapes for a height change. */
+function pfTall(){var p=document.createElement('div');p.style.cssText='position:fixed;top:0;height:100vh;height:100lvh;width:1px;visibility:hidden';document.body.appendChild(p);var h=p.offsetHeight;document.body.removeChild(p);return Math.max(h,innerHeight)}
+function pfBuf(){var c=pf.c,dpr=Math.min(2,window.devicePixelRatio||1);c.width=pf.W*dpr;c.height=pf.H*dpr;c.style.height=pf.H+'px';pf.x=c.getContext('2d');pf.x.setTransform(dpr,0,0,dpr,0,0)}
+function pfSize(){var c=pf.c;if(!c)return;pf.W=innerWidth;pf.H=pfTall();pfBuf();
  var n=Math.round(Math.max(14,Math.min(46,pf.W*pf.H/26000))),cols=['#2f5d3a','#9dae8c','#e0a774','#9dae8c','#e0a774','#c0704f'];pf.S=[];
  for(var i=0;i<n;i++){var a=Math.random()*6.283,v=.045+Math.random()*.07;pf.S.push({x:Math.random()*pf.W,y:Math.random()*pf.H,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:Math.random()*6.283,va:(Math.random()-.5)*.0025,t:[0,1,2,3,4,0,3][i%7],r:6+Math.random()*10,c:cols[i%cols.length]})}}
 function pfDraw(){if(!pf.on)return;var x=pf.x;x.clearRect(0,0,pf.W,pf.H);
@@ -958,7 +961,9 @@ function pfDraw(){if(!pf.on)return;var x=pf.x;x.clearRect(0,0,pf.W,pf.H);
  if(!reduce)requestAnimationFrame(pfDraw)}
 function pageField(on,dim){document.body.classList.toggle('inpage',on);if(!pf.c)return;pf.dim=dim||1;
  if(on&&!pf.S.length)pfSize();if(on&&!pf.on){pf.on=true;pfDraw()}if(!on)pf.on=false}
-addEventListener('resize',function(){if(pf.on)pfSize()});
+addEventListener('resize',function(){if(!pf.on||!pf.c)return;
+ if(Math.abs(innerWidth-pf.W)>1){pfSize();return}
+ var h=pfTall();if(h>pf.H+1){pf.H=h;pfBuf()}});
 
 var ORD=['work','projects','blog','radio','talks','about','contact'];
 function secOf(el){if(!el)return null;var v=el.getAttribute('data-v');return (v&&el.classList.contains('vp'))?v.split('/')[0]:'home'}

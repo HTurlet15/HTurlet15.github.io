@@ -880,7 +880,7 @@ World.prototype.wordXY=function(){var b=this.root.querySelector('.slot').getBoun
 World.prototype.land=function(){var p=this.wordXY();this.rip.push({x:p.x,y:p.y,k:0});this.pulse=1;this.figure(this.words[this.cur],p)};
 /* shapes draw the landed word, then scatter on the next spin */
 /* the previous word's look leaves shape by shape: from the word outwards, with a little jitter, in about half a second */
-function unfx(o){var was=o.tt!=null||o.cc!=null||o.g>0;o.rel=null;o.tx=o.ty=o.ta=o.tt=o.tr=o.cc=null;o.lv=o.ld=null;o.g=0;o.ck=0;o.wb=3;o.op=null;o.br=null;if(was)o.pop=Math.max(o.pop||0,.45)}
+function unfx(o){var was=o.tt!=null||o.cc!=null||o.g>0;if(o.xtra)o.die=1;o.rel=null;o.tx=o.ty=o.ta=o.tt=o.tr=o.cc=null;o.lv=o.ld=null;o.g=0;o.ck=0;o.wb=3;o.op=null;o.br=null;if(was)o.pop=Math.max(o.pop||0,.45)}
 World.prototype.release=function(){var s=this,p=this.wordXY(),fc=this.fc||0,D=Math.hypot(this.W,this.H)/2||1;this.fx=null;this.kids.forEach(function(k){k.out=1});
  this.items.concat(this.amb||[]).forEach(function(o){var d=Math.hypot(o.x-p.x,o.y-p.y);o.rel=fc+1+Math.min(1,d/D)*28+rnd(0,10)})};
 var OVER={'fact-check':1,'open-source':1};
@@ -904,7 +904,12 @@ World.prototype.figure=function(w,p){var s=this,fx0=this.fx;this.fx0=fx0;var I=t
    for(var g=0;g<40;g++){var rws=Math.max(2,Math.round((cols-1)*(H-2*my)/(W-2*mx))+1);P=[];
     for(var r=0;r<rws;r++)for(var c=0;c<cols;c++){var gx=mx+c/(cols-1)*(W-2*mx),gy=my+r/(rws-1)*(H-2*my);if(!(gx>B.l&&gx<B.r&&gy>B.t&&gy<B.b))P.push([gx,gy])}
     if(P.length>=n)break;cols++}
+   /* the grid has X more cells than shapes: add X shapes so every cell is filled (they fade out when the grid lets go) */
+   for(var xe=P.length-n;xe>0;xe--)I.push({x:W/2,y:H/2,vx:0,vy:0,a:rnd(0,6),va:rnd(-.02,.02),t:Math.floor(rnd(0,5)),r:rnd(6,13),c:pick(PAL),xtra:1});n=I.length;
    I.forEach(function(o,i){var q=P[Math.min(P.length-1,Math.floor(i*P.length/n))];o.tx=q[0];o.ty=q[1];o.ta=0;o.dl=4+i*1.2;o.ox=1})}};
+/* how visible a shape is: faint over the text, fully visible 60 px away, smooth in between (not on/off); fades less in dark mode */
+World.prototype.fadeA=function(px,py,lo,hi){var r=this.tr;if(!r)return hi;var dx=Math.max(r.l-px,0,px-r.r),dy=Math.max(r.t-py,0,py-r.b),D=60,k=Math.min(1,Math.hypot(dx,dy)/D);
+ if(typeof DK!=='undefined'&&DK)lo=Math.min(hi,lo*2);k=k*k*(3-2*k);return lo+(hi-lo)*k};
 World.prototype.textBox=function(){var c=this.cv.getBoundingClientRect(),L=1e9,T=1e9,R=-1e9,Bt=-1e9;
  ['.nm2','.ix','.sn','.soc'].forEach(function(q){var el=this.root.querySelector(q);if(!el)return;var b=el.getBoundingClientRect();if(!b.width)return;L=Math.min(L,b.left);T=Math.min(T,b.top);R=Math.max(R,b.right);Bt=Math.max(Bt,b.bottom)},this);
  if(L>R)return{l:-1,t:-1,r:-1,b:-1};return{l:L-c.left-8,t:T-c.top-18,r:R-c.left+8,b:Bt-c.top+18}};
@@ -951,15 +956,15 @@ World.prototype.step_slot=function(){var x=this.x,s=this,I=this.items,W=this.W,H
   F.ticks=F.ticks.filter(function(t){t.k++;x.save();x.globalAlpha=Math.max(0,1-t.k/60)*.8;x.strokeStyle=COL.green;x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(t.x-5,t.y);x.lineTo(t.x-1,t.y+4);x.lineTo(t.x+6,t.y-4);x.stroke();x.restore();return t.k<60})}
  this.kids=this.kids.filter(function(k){k.t++;if(k.out)k.al-=.04;if(k.al<=0)return false;var g=Math.max(0,Math.min(1,k.t/26)),e=1-Math.pow(1-g,3),kx=k.p.x+Math.cos(k.a)*k.len*e,ky=k.p.y+Math.sin(k.a)*k.len*e;
   if(g<=0)return true;x.save();x.globalAlpha=k.al*.55;x.strokeStyle=COL.green;x.lineWidth=1.5;x.beginPath();x.moveTo(k.p.x,k.p.y);x.lineTo(kx,ky);x.stroke();
-  x.globalAlpha=k.al*(s.inTxt(kx,ky)?.22:.9);x.translate(kx,ky);shape(x,k.ty,k.r*e,k.c);x.restore();return true});
+  x.globalAlpha=k.al*s.fadeA(kx,ky,.22,.9);x.translate(kx,ky);shape(x,k.ty,k.r*e,k.c);x.restore();return true});
  this.rip=this.rip.filter(function(r){r.k++;var RM=Math.max(220,Math.min(W,H)*.5),R0=20+r.k*6,R1=R0-6,f=Math.max(0,1-R0/RM),FC=r.fc&&r.fc===F?F:null,RF=Math.hypot(Math.max(r.x,W-r.x),Math.max(r.y,H-r.y))+20;
   if(FC&&R0<RF){I.concat(AM).forEach(function(o){if(!o.ck&&Math.hypot(o.x-r.x,o.y-r.y)<=R0){o.ck=1;o.cc=COL.green;o.pop=Math.max(o.pop||0,.35);FC.ticks.push({x:o.x,y:o.y-(o.tr||o.r)-10,k:0})}});
    x.save();x.globalAlpha=.25+.35*Math.max(0,1-R0/RF);x.strokeStyle=COL.green;x.lineWidth=1.5+1.5*f;x.beginPath();x.arc(r.x,r.y,R0,0,6.283);x.stroke();x.restore()}
   if(f>0)I.concat(AM).forEach(function(o){if(o.hit===r)return;var dx=o.x-r.x,dy=o.y-r.y,d=Math.hypot(dx,dy)||1;if(d<=R0&&d>R1-2){o.hit=r;var k=f*f;if(o.tx!=null&&F&&F.t>=o.dl){o.kx=(o.kx||0)+dx/d*16*k;o.ky=(o.ky||0)+dy/d*16*k}else{o.vx+=dx/d*1.6*k;o.vy+=dy/d*1.6*k;o.va+=rnd(-.01,.01)*k}}});
   if(!FC){x.save();x.globalAlpha=f*.6;x.strokeStyle=COL.dune;x.lineWidth=1+2*f;x.beginPath();x.arc(r.x,r.y,R0,0,6.283);x.stroke();x.restore()}return f>0||(FC&&R0<RF)});
- AM.forEach(function(q){var f=Math.max(0,Math.min(1,q.life/60,(q.max-q.life)/60));x.save();x.globalAlpha=f*(s.inTxt(q.x,q.y)?.18:.7);x.translate(q.x,q.y);x.rotate(q.tt===8?Math.sin(q.a)*.3:q.a);if(q.pop){q.pop*=.9;if(q.pop<.01)q.pop=0}shape(x,q.tt!=null?q.tt:q.t,q.r*(1+(q.pop||0)*.6),q.cc||q.c);x.restore()});
- I.forEach(function(o){var al=(s.inTxt(o.x,o.y)&&!(o.wb<=1&&o.tx!=null)?.22:.95)*(o.die?Math.max(0,o.die):1),r=(o.tr||o.r)*(1+.06*s.pulse)*(o.age!=null?Math.min(1,.2+o.age/37):1)*(1+(o.pop||0)*.6),t=o.tt!=null?o.tt:o.t,c=o.cc||o.c;if(o.pop){o.pop*=.9;if(o.pop<.01)o.pop=0}x.save();x.translate(o.x,o.y);x.rotate(t===8?Math.sin(o.a)*.3:o.a);
-  if(o.g>0){x.globalAlpha=al*o.g;shape(x,t,r,(DK?'#6c665b':'#b9b2a6'));x.globalAlpha=al*(1-o.g)}else x.globalAlpha=al;shape(x,t,r,c);x.restore()})};
+ AM.forEach(function(q){var f=Math.max(0,Math.min(1,q.life/60,(q.max-q.life)/60));x.save();x.globalAlpha=f*s.fadeA(q.x,q.y,.18,.7);x.translate(q.x,q.y);x.rotate(q.tt===8?Math.sin(q.a)*.3:q.a);if(q.pop){q.pop*=.9;if(q.pop<.01)q.pop=0}shape(x,q.tt!=null?q.tt:q.t,q.r*(1+(q.pop||0)*.6),q.cc||q.c);x.restore()});
+ I.forEach(function(o){var al=(o.wb<=1&&o.tx!=null?.95:s.fadeA(o.x,o.y,.22,.95))*(o.die?Math.max(0,o.die):1),r=(o.tr||o.r)*(1+.06*s.pulse)*(o.age!=null?Math.min(1,.2+o.age/37):1)*(1+(o.pop||0)*.6),t=o.tt!=null?o.tt:o.t,c=o.cc||o.c;if(o.pop){o.pop*=.9;if(o.pop<.01)o.pop=0}x.save();x.translate(o.x,o.y);x.rotate(t===8?Math.sin(o.a)*.3:o.a);
+  if(o.g>0){x.globalAlpha=al*o.g;shape(x,t,r,(DK?'#7d8a78':'#b9b2a6'));x.globalAlpha=al*(1-o.g)}else x.globalAlpha=al;shape(x,t,r,c);x.restore()})};
 World.prototype.click_slot=function(){this.spin()};
 
 var worlds={};

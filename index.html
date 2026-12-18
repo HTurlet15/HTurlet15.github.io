@@ -535,7 +535,11 @@ function World(root){
  root.addEventListener('click',function(e){if(e.target.closest('a,.bot'))return;var r=self.cv.getBoundingClientRect();self.click(e.clientX-r.left,e.clientY-r.top)});
  addEventListener('resize',function(){self.size()});
  this['init_'+this.kind]();}
-World.prototype.size=function(){var c=this.cv;this.W=c.clientWidth;this.H=c.clientHeight;c.width=this.W*this.dpr;c.height=this.H*this.dpr;this.x.setTransform(this.dpr,0,0,this.dpr,0,0);if(this.onsize)this.onsize()};
+/* a phone's address bar showing or hiding only changes the height: keep the shapes (stretched to the new height)
+   instead of drawing a new set; a new set only when the width changes (rotation, window resized) */
+World.prototype.size=function(){var c=this.cv,oW=this.W,oH=this.H;this.W=c.clientWidth;this.H=c.clientHeight;c.width=this.W*this.dpr;c.height=this.H*this.dpr;this.x.setTransform(this.dpr,0,0,this.dpr,0,0);
+ if(oW&&Math.abs(this.W-oW)<2){if(oH&&this.H&&this.H!==oH){var k=this.H/oH;(this.items||[]).forEach(function(o){o.y*=k})}return}
+ if(this.onsize)this.onsize()};
 World.prototype.click=function(px,py){if(this['click_'+this.kind])this['click_'+this.kind](px,py)};
 World.prototype.step=function(){this.t++;this.x.clearRect(0,0,this.W,this.H);this['step_'+this.kind]()};
 World.prototype.draw=function(s,alpha){var x=this.x;x.save();x.globalAlpha=alpha==null?1:alpha;x.translate(s.x,s.y);x.rotate(s.a||0);shape(x,s.t,s.r,s.c);x.restore()};

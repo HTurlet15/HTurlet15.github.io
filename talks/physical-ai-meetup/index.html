@@ -11,7 +11,9 @@
 :root{--bg:#f1e9da;--ink:#2a2620;--muted:#6b5f52;--faint:#a99a86;--line:#d9ccb5;--green:#2f5d3a;--green-dark:#23472c;--sage:#9dae8c;--green-soft:#e3e8d5;--dune:#e0a774}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* room for the test panel, only when it is there (Hugo, 20 Dec 2026) */
+body:has(.sw){padding-bottom:140px}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
 ul{list-style:none;margin:0;padding:0}
@@ -297,6 +299,9 @@ ul{list-style:none;margin:0;padding:0}
 @media (max-width:760px) and (min-height:520px){
  body.home{padding-bottom:0;height:100svh;overflow:hidden;overscroll-behavior:none}
  body.home .vi .world{height:100svh;min-height:0}}
+/* computers too (Hugo, 20 Dec 2026): the home is one screen and does not scroll when it fits; a short window (under 560 px) keeps scrolling */
+@media (min-width:761px) and (min-height:560px){
+ body.home{height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}}
 
 /* ============ inner pages ============ */
 .pfld{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;display:none}
@@ -920,11 +925,13 @@ World.prototype.figure=function(w,p){var s=this,fx0=this.fx;this.fx0=fx0;var I=t
    s.kids.push({p:o,a:a,len:rnd(34,62),t:-d/12,r:o.r*.7,c:o.c,ty:o.t,out:0,al:1});s.kids.push({p:o,a:a+rnd(1.6,2.6),len:rnd(30,54),t:-d/12-8,r:o.r*.6,c:o.c,ty:o.t,out:0,al:1})})}
  else if(w==='deploy'){var mx=W*.06,my=H*.08,B=s.textBox(),P=[],cols=Math.max(3,Math.round(Math.sqrt(n*W/H)));
    for(var g=0;g<40;g++){var rws=Math.max(2,Math.round((cols-1)*(H-2*my)/(W-2*mx))+1);P=[];
-    for(var r=0;r<rws;r++)for(var c=0;c<cols;c++){var gx=mx+c/(cols-1)*(W-2*mx),gy=my+r/(rws-1)*(H-2*my);if(!(gx>B.l&&gx<B.r&&gy>B.t&&gy<B.b))P.push([gx,gy])}
+    for(var r=0;r<rws;r++)for(var c=0;c<cols;c++){var gx=mx+c/(cols-1)*(W-2*mx),gy=my+r/(rws-1)*(H-2*my);if(!(gx>B.l&&gx<B.r&&gy>B.t&&gy<B.b))P.push([gx,gy,r*1000+Math.min(c,cols-1-c)])}
     if(P.length>=n)break;cols++}
    /* the grid has X more cells than shapes: add X shapes so every cell is filled (they fade out when the grid lets go) */
    for(var xe=P.length-n;xe>0;xe--)I.push({x:W/2,y:H/2,vx:0,vy:0,a:rnd(0,6),va:rnd(-.02,.02),t:Math.floor(rnd(0,5)),r:rnd(6,13),c:pick(PAL),xtra:1});n=I.length;
-   I.forEach(function(o,i){var q=P[Math.min(P.length-1,Math.floor(i*P.length/n))];o.tx=q[0];o.ty=q[1];o.ta=0;o.dl=4+i*1.2;o.ox=1})}};
+   /* both sides fill at the same time (Hugo, 20 Dec 2026): a cell and its mirror cell on the other side get the same delay, row after row from the outer edges inwards */
+   var K=P.map(function(q){return q[2]}).filter(function(v,j,A){return A.indexOf(v)===j}).sort(function(a,b){return a-b}),RK={};K.forEach(function(v,j){RK[v]=j});
+   I.forEach(function(o,i){var q=P[Math.min(P.length-1,Math.floor(i*P.length/n))];o.tx=q[0];o.ty=q[1];o.ta=0;o.dl=4+RK[q[2]]*1.2;o.ox=1})}};
 /* how visible a shape is: faint over the text, fully visible 60 px away, smooth in between (not on/off); fades less in dark mode */
 /* computer only (Hugo, 20 Dec): the fade hugs the words themselves (the text block is 860 px wide, much wider than the words) and its ramp is shorter; phones keep the old zone */
 World.prototype.fadeRect=function(){if(!this.desk)return this.txtRect();var c=this.cv.getBoundingClientRect(),L=1e9,T=1e9,R=-1e9,B=-1e9,rg=document.createRange();

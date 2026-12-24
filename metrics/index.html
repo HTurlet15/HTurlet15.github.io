@@ -96,11 +96,6 @@ main{max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 .pf{max-width:960px;margin:64px auto 0;padding:28px clamp(20px,4vw,40px) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600}
 .pf nav{display:flex;gap:18px;flex-wrap:wrap}.pf a{text-decoration:none;color:var(--green);white-space:nowrap}
 @media (max-width:820px){
- .ph{flex-wrap:wrap;column-gap:12px;row-gap:0;padding:14px 20px 0}
- .nm{flex:1 1 auto;margin:0;font-size:19px}.sp{display:none}
- .ct{padding:7px 14px;font-size:15px}
- .pn{order:3;flex:0 0 100%;margin-top:8px;padding:6px 0 12px;overflow-x:auto;scrollbar-width:none;gap:22px}
- .pn::-webkit-scrollbar{display:none}.pn a{font-size:16px}
  .jm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
  .hw ul{grid-template-columns:1fr}
  .eq .key{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -111,6 +106,20 @@ main{max-width:960px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
  .tb .q::before{content:"Ask: ";font-weight:700;color:var(--ink)}
  .tb .m::before{content:"Measure: ";font-weight:700;color:var(--ink)}
  .rl li{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:760px){
+ .ph{flex-wrap:wrap;column-gap:12px;row-gap:0;padding:14px 0 0}
+ .nm{order:1;flex:1 1 auto;margin:0;padding-left:20px;font-size:19px}.sp{display:none}
+ .ph>.ct{order:2;margin-right:20px;padding:7px 14px;font-size:15px}
+ .pn{order:3;position:relative;flex:0 0 100%;max-width:100%;margin:8px 0 0;padding:6px 24px 12px 20px;gap:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent)}
+ .pn::-webkit-scrollbar{display:none}
+ .pn a{flex:none;font-size:16px;padding:4px 0;scroll-snap-align:center}
+ .pn a+a{margin-left:22px}
+ .pn::after{content:"";flex:0 0 4px}
+}
+@media (hover:none){
+ a:hover>.slh::before{transform:translate(-50%,-50%) rotate(20deg);height:.92em}
+ a:hover>.slh::after{opacity:0;transform:translateY(-50%) rotate(45deg) scale(.4)}
 }
 @media print{.phw,.jm,.dl,.pf{display:none}.tm{break-inside:auto}.tb .r{break-inside:avoid}}
 

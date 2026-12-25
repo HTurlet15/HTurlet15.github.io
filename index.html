@@ -8,197 +8,41 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#f1e9da"><meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>:root{color-scheme:only light}
+<style>:root{--fs-xs:13px;--fs-sm:15px;--fs-base:18px;--fs-lg:20px;--fs-xl:clamp(22px,2.6vw,28px);--fs-2xl:clamp(28px,4.4vw,48px);--fs-display:clamp(44px,7.2vw,88px)}
+@media (max-width:760px){:root{--fs-base:17px}}
+:root{color-scheme:only light}
 :root{--bg:#f1e9da;--ink:#2a2620;--muted:#6b5f52;--faint:#a99a86;--line:#d9ccb5;--green:#2f5d3a;--green-dark:#23472c;--sage:#9dae8c;--green-soft:#e3e8d5;--dune:#e0a774}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-/* room for the test panel, only when it is there (Hugo, 20 Dec 2026) */
-body:has(.sw){padding-bottom:140px}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
 ul{list-style:none;margin:0;padding:0}
 .v{display:none}.v.on{display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* switcher, preview only */
-.sw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;width:min(760px,calc(100vw - 20px));background:var(--ink);color:#f1e9da;border-radius:18px;padding:10px 10px 8px;box-shadow:0 10px 30px rgba(42,38,32,.25)}
-.swd{font-size:13px;line-height:1.45;padding:0 6px 8px;color:#e9dfcb;min-height:1.45em}
-.swd b{color:#fff}
-.swb{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
-.swt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 6px 2px;font-size:13px}.swt b{min-width:3.2em}.swt .swn{opacity:.6}.swt input{flex:1 1 160px;accent-color:#e0a774}
-.swb span{font-size:12px;font-weight:600;padding:0 6px 0 8px;opacity:.65;white-space:nowrap}
-.swb span:not(:first-child){margin-left:8px}
-.sw button{font:700 14px Manrope,sans-serif;color:#f1e9da;background:transparent;border:1px solid rgba(241,233,218,.25);border-radius:10px;min-width:38px;height:36px;cursor:pointer}
-.sw button[aria-pressed=true]{background:#f1e9da;color:var(--ink);border-color:#f1e9da}
-@media (max-width:560px){.swd{font-size:12px}.swb span{display:none}.sw button{min-width:32px;height:34px}}
-/* ============ A · Net et pro ============ */
-.va .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-.va .hd{border-bottom:1px solid var(--ink)}
-.va .hdin{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px}
-.va .logo{font-weight:800;font-size:17px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
-.va .hd nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}
-.va .hd nav a{text-decoration:none;font-size:15px}
-.va .hd nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
-.va .btn{display:inline-block;background:var(--ink);color:var(--bg)!important;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px;text-decoration:none}
-.va .btn:hover{background:var(--green)}
-.va .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(40px,7vw,88px) 0}
-.va .kick{font-size:14px;font-weight:600;color:var(--green);margin-bottom:18px}
-.va h1{font-size:clamp(36px,5.4vw,66px);line-height:1.05;letter-spacing:-.025em;font-weight:700}
-.va .lead{margin-top:24px;font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:52ch}
-.va .acts{margin-top:30px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.va .tl{font-weight:600;text-decoration:none;color:var(--green)}
-.va .ph{position:relative;margin:0;aspect-ratio:4/5}
-.va .ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:0 0 0 50%;display:block}
-.va .ph span{position:absolute;display:block}
-.va .b1{width:34%;aspect-ratio:1;background:var(--dune);border-radius:50%;right:-8%;top:-6%;animation:fa 9s ease-in-out infinite}
-.va .b2{width:22%;aspect-ratio:1;background:var(--green);left:-7%;top:10%;z-index:2;animation:fa 11s ease-in-out infinite reverse}
-.va .b3{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:76px solid var(--sage);right:6%;bottom:-6%;z-index:2;animation:fa 13s ease-in-out infinite}
 @keyframes fa{50%{transform:translate(6px,-10px) rotate(6deg)}}
-.va .sec{display:grid;grid-template-columns:240px 1fr;gap:clamp(20px,4vw,56px);border-top:1px solid var(--ink);padding:clamp(28px,4vw,44px) 0}
-.va .sh h2{font-size:24px;font-weight:700;letter-spacing:-.01em}
-.va .more{display:inline-block;margin-top:10px;font-size:14.5px;font-weight:600;color:var(--green);text-decoration:none}
-.va .rows li+li{border-top:1px solid var(--line)}
-.va .rows a{display:grid;grid-template-columns:130px 1fr 24px;gap:18px;padding:16px 0;text-decoration:none;align-items:baseline}
-.va .rows .d{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.va .rows .d b{display:block;font-weight:600;color:var(--green);font-size:13px}
-.va .rows .t{font-weight:600;font-size:17px;line-height:1.35}
-.va .rows small{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:3px}
-.va .rows .ar{color:var(--faint);transition:transform .2s,color .2s}
-.va .rows a:hover .ar{transform:translateX(4px);color:var(--green)}
-.va .rows a:hover .t{color:var(--green)}
-.va .about{font-size:18px;max-width:60ch}
-.va .ft{border-top:1px solid var(--ink);margin-top:20px}
-.va .ftin{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px}
-.va .ftin p{font-size:22px;font-weight:700}
-.va .ftin nav{display:flex;gap:22px;flex-wrap:wrap}
-.va .ftin nav a{text-decoration:none;font-weight:600}
-@media (max-width:820px){.va .hd nav a:not(.btn){display:none}.va .hero{grid-template-columns:1fr}.va .ph{max-width:360px;width:80%;justify-self:center}.va .sec{grid-template-columns:1fr}.va .rows a{grid-template-columns:1fr 20px}.va .rows .d{grid-column:1/-1}}
-
-/* ============ B · Clair et unique ============ */
-.vb{position:relative;min-height:100vh}
-.vb .field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vb .hd,.vb .col{position:relative;z-index:1}
-.vb .hd{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px clamp(20px,4vw,56px);flex-wrap:wrap}
-.vb .logo{display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.01em}
-.vb .mark{position:relative;width:26px;height:26px;display:inline-block}
-.vb .mark i{position:absolute;display:block}
-.vb .mark i:nth-child(1){width:14px;height:14px;border-radius:50%;background:var(--dune);left:0;top:0}
-.vb .mark i:nth-child(2){width:11px;height:11px;background:var(--green);right:0;top:4px;animation:spin 8s linear infinite}
-.vb .mark i:nth-child(3){width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--sage);left:7px;bottom:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.vb .hd nav{white-space:nowrap;display:flex;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
-.vb .hd nav a,.vb .ct a{text-decoration:none;font-size:16px;letter-spacing:.02em;color:var(--muted)}
-.vb .hd nav a:hover,.vb .ct a:hover{color:var(--green)}
-.vb .col{max-width:760px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-.vb .hero{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
-.vb .hero h1{font-size:clamp(44px,8vw,80px);font-weight:600;letter-spacing:-.03em;line-height:1}
-.vb .hero p{margin-top:20px;font-size:clamp(17px,1.8vw,19px);color:var(--muted);max-width:46ch}
-.vb .sb2{padding:36px 0 26px}
-.vb h2{font-size:clamp(30px,4vw,40px);font-weight:600;letter-spacing:-.02em;margin-bottom:18px}
-.vb h2 span{color:var(--faint);font-weight:400;margin-left:4px}
-.vb .lb a{display:grid;grid-template-columns:118px 1fr;column-gap:22px;padding:11px 0;text-decoration:none}
-.vb .lb .d{grid-column:1;grid-row:1/3;font-size:14.5px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:3px}
-.vb .lb .t{grid-column:2;grid-row:1;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
-.vb .lb .g{width:9px;height:9px;flex:none;background:var(--sage);transition:transform .25s,background .25s}
-.vb .lb li:nth-child(3n+2) .g{border-radius:50%;background:var(--dune)}
-.vb .lb li:nth-child(3n) .g{width:0;height:0;background:none;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--green)}
-.vb .lb a:hover .t{color:var(--green)}
-.vb .lb a:hover .g{transform:rotate(45deg) scale(1.3)}
-.vb .lb .s{grid-column:2;grid-row:2;font-size:15px;color:var(--muted);padding-left:19px}
-.vb .ab{font-size:17.5px;color:var(--muted);max-width:60ch}
-.vb .ct{display:flex;flex-wrap:wrap;gap:8px 24px}
-@media (max-width:620px){.vb .lb a{grid-template-columns:1fr}.vb .lb .d,.vb .lb .t,.vb .lb .s{grid-column:1;grid-row:auto}.vb .lb .d{padding:0}}
-
-/* ============ C · Avec un petit robot ============ */
-.vc .hd{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px clamp(20px,4vw,40px)}
-.vc .logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:16px}
-.vc .mk{position:relative;width:28px;height:22px}
-.vc .mk i{position:absolute;display:block;bottom:0}
-.vc .mk .c1{width:12px;height:12px;border-radius:50%;background:var(--dune);left:0}
-.vc .mk .c2{width:10px;height:10px;background:var(--green);left:10px;bottom:9px}
-.vc .mk .c3{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--sage);right:0}
-.vc .hd nav{display:flex;gap:clamp(12px,2.4vw,26px)}
-.vc .hd nav a{text-decoration:none;font-size:15px;color:var(--muted)}
-.vc .hd nav a:hover{color:var(--ink)}
-.vc .col{max-width:880px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-.vc .hero{text-align:center;padding:clamp(30px,6vw,64px) 0 10px}
-.vc .hero h1{font-size:clamp(32px,5.2vw,54px);line-height:1.12;letter-spacing:-.025em;font-weight:700;max-width:18ch;margin:0 auto}
-.vc .hero h1 a{text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:4px;text-underline-offset:7px}
-.vc .hero h1 a:hover{text-decoration-color:var(--green)}
-.vc .stage{position:relative;margin:24px auto 0;width:min(300px,70vw)}
-.vc .say{position:absolute;right:-6%;top:-4%;max-width:200px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:8px 13px;border-radius:14px 14px 3px 14px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
-.vc .say.on{opacity:1;transform:none}
-.vc .bot{width:100%;height:auto;display:block;cursor:pointer;overflow:visible}
-.vc .bot:hover .head{fill:#fbf7ef}
-.vc .sc{padding:34px 0 18px}
-.vc h2{font-size:26px;font-weight:700;letter-spacing:-.015em;margin-bottom:10px}
-.vc .lc a{display:flex;align-items:baseline;gap:14px;padding:10px 0;text-decoration:none}
-.vc .lc .y{flex:none;width:92px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.vc .lc .t{font-size:17.5px;font-weight:500}
-.vc .lc .dots{flex:1;min-width:20px;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
-.vc .lc .k{flex:none;font-size:14.5px;color:var(--muted)}
-.vc .lc a:hover .t{color:var(--green)}
-.vc .lc a:hover .dots{border-color:var(--sage)}
-.vc .more{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:600;color:var(--green);text-decoration:none}
-.vc .ab{font-size:18px;max-width:62ch}
-.vc .ft{display:flex;flex-wrap:wrap;gap:10px 60px;padding-top:40px;padding-bottom:30px;margin-top:30px;border-top:1px solid var(--line)}
-.vc .fc{display:flex;flex-direction:column;gap:6px}
-.vc .fc a{text-decoration:none;color:var(--muted)}
-.vc .fc a:hover{color:var(--ink)}
-.vc .fine{flex-basis:100%;margin-top:18px;font-size:13.5px;color:var(--faint)}
-@media (max-width:620px){.vc .hd nav a:nth-child(n+3){display:none}.vc .lc .y{width:auto}.vc .lc a{flex-wrap:wrap;gap:2px 12px}.vc .lc .y{order:0;width:100%}.vc .lc .dots{display:none}.vc .lc .k{margin-left:auto}}
 /* glyphs for the four facets */
 .gl{display:inline-block;flex:none;width:13px;height:13px}
 .gl-sq{background:var(--green)}.gl-ci{background:var(--dune);border-radius:50%}
 .gl-tr{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--sage)}
 .gl-ha{width:16px;height:8px;margin-top:5px;background:var(--ink);border-radius:16px 16px 0 0}
-/* A · in one minute + on the ground */
-.va .shs{margin-top:10px;font-size:15px;color:var(--muted);max-width:24ch}
-.va .proof{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,40px)}
-.va .proof li{border-top:1px solid var(--line)}
-.va .proof li:nth-child(-n+2){border-top:0}
-.va .proof a{display:grid;grid-template-columns:24px 1fr;column-gap:10px;padding:18px 0 20px;text-decoration:none}
-.va .proof .gl{grid-column:1;grid-row:1;margin-top:4px}
-.va .proof b{grid-column:2;grid-row:1;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.va .proof strong{grid-column:2;grid-row:2;font-size:19px;font-weight:700;line-height:1.3;margin-top:4px}
-.va .proof span:not(.gl){grid-column:2;grid-row:3;font-size:15px;color:var(--muted);margin-top:4px}
-.va .proof a:hover strong{color:var(--green)}
-.va .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,18px)}
-.va .pics figure,.vb .pg figure{margin:0}
-.va .pics img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.va .pics li:first-child img{border-radius:0 0 0 40%}
-.va .pics figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.35}
-@media (max-width:820px){.va .proof{grid-template-columns:1fr}.va .proof li:nth-child(2){border-top:1px solid var(--line)}.va .pics{grid-template-columns:1fr 1fr}}
-/* B · in one minute + on the ground */
-.vb .pb a{display:grid;grid-template-columns:118px 1fr;column-gap:22px;padding:11px 0;text-decoration:none}
-.vb .pb .l{grid-column:1;grid-row:1/3;font-size:14.5px;color:var(--faint);padding-top:3px}
-.vb .pb .gl{display:none}
-.vb .pb .t{grid-column:2;grid-row:1;font-size:18px;font-weight:600}
-.vb .pb .x{grid-column:2;grid-row:2;font-size:15px;color:var(--muted)}
-.vb .pb a:hover .t{color:var(--green)}
-.vb .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.vb .pg img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85)}
-.vb .pg figcaption{margin-top:6px;font-size:13px;color:var(--faint);line-height:1.35}
-@media (max-width:620px){.vb .pb a{grid-template-columns:1fr}.vb .pb .l,.vb .pb .t,.vb .pb .x{grid-column:1;grid-row:auto}.vb .pb .l{padding:0}.vb .pg{grid-template-columns:1fr 1fr}}
 
 /* ============ home pages 1 to 6 ============ */
 .vi .world{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .vi .cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vi .txt{position:absolute;z-index:3;max-width:560px}
-.vi .txt h1{font-size:clamp(46px,8vw,92px);font-weight:700;letter-spacing:-.035em;line-height:.95;text-shadow:0 0 22px var(--bg),0 0 10px var(--bg)}
-.vi .txt p{margin-top:18px;font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:42ch;text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}
+.vi .txt p{margin-top:18px;font-size:var(--fs-base);color:var(--muted);max-width:42ch;text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}
 .vi .sl{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 22px}
-.vi .sl a{text-decoration:none;font-size:17px;font-weight:600;letter-spacing:.01em;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg);transition:color .2s}
+.vi .sl a{text-decoration:none;font-size:var(--fs-base);font-weight:600;letter-spacing:.01em;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg);transition:color .2s}
 .vi .sl a:hover{color:var(--green)}
 .vi .pos-left .txt{left:clamp(22px,8vw,120px);top:50%;transform:translateY(-50%)}
 .vi .pos-center .txt{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
 .vi .pos-center .sl{justify-content:center}.vi .pos-center .txt p{margin-left:auto;margin-right:auto}
 .vi .pos-top .txt{left:clamp(22px,8vw,120px);top:clamp(70px,14vh,140px)}
-.vi .hint{position:absolute;z-index:3;left:50%;bottom:92px;transform:translateX(-50%);font-size:13px;color:var(--faint);white-space:nowrap}
 .vi .ibot{position:absolute;z-index:2;right:clamp(10px,12vw,200px);bottom:9%;width:min(300px,42vw)}
 .vi .ibot .bot{width:100%;height:auto;display:block;cursor:pointer;overflow:visible}
-@media (max-width:700px){.vi .pos-left .txt{top:auto;bottom:130px;transform:none;right:22px}.vi .ibot{right:50%;transform:translateX(50%);top:9%;bottom:auto;width:min(220px,55vw)}.vi .hint{display:none}}
+@media (max-width:700px){.vi .pos-left .txt{top:auto;bottom:130px;transform:none;right:22px}.vi .ibot{right:50%;transform:translateX(50%);top:9%;bottom:auto;width:min(220px,55vw)}}
 .bot .arm{transform-box:fill-box}.bot .arm.r{transform-origin:0 0}.bot .arm.l{transform-origin:100% 0}
 .bot.wave .arm.r{animation:wave .9s ease-in-out 2}
 .bot.wave .ant{animation:boing .9s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
@@ -206,69 +50,16 @@ ul{list-style:none;margin:0;padding:0}
 @keyframes boing{50%{transform:scaleY(1.25)}}
 .bot .eye.blink .white,.bot .eye.blink .pupil{transform:scaleY(.1);transform-box:fill-box;transform-origin:center}
 
-/* facet row on homes 7 to 10: words that light up when a piece of that field takes part */
-.vi .fac{margin-top:18px;display:flex;flex-wrap:wrap;gap:4px 0;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.vi .fac span{color:var(--faint);transition:color .35s,text-shadow .35s;text-shadow:0 0 8px var(--bg)}
-.vi .fac span+span::before{content:"/";margin:0 10px;color:var(--line);font-weight:400}
-.vi .fac span.lit{color:var(--green);text-shadow:0 0 14px rgba(224,167,116,.95),0 0 4px var(--bg)}
-.vi .pos-center .fac{justify-content:center}
-.vi .fac+.sl{margin-top:16px}
-@media (max-width:700px){.vi .fac{font-size:11.5px}.vi .fac span+span::before{margin:0 7px}}
-
-/* home "I + verb" */
-.vi .vtx{max-width:none}
-.vtx .nm{font-size:clamp(19px,1.9vw,23px);font-weight:700;letter-spacing:-.01em;margin-bottom:12px;text-shadow:0 0 12px var(--bg)}
-.vtx .iv{display:flex;align-items:flex-start;gap:.26em;font-size:clamp(44px,7vw,96px);font-weight:700;letter-spacing:-.035em;line-height:1}
-.vtx .ii{flex:none;text-shadow:0 0 22px var(--bg),0 0 10px var(--bg)}
-.vtx .vl{position:relative;flex:1;height:3.05em;margin:0;padding:0;list-style:none;cursor:pointer}
-.vtx .vl li{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;color:var(--muted);font-weight:300;
- transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .75s,color .5s;text-shadow:0 0 18px var(--bg),0 0 8px var(--bg)}
-.vtx .vl li.on{color:var(--ink);font-weight:700}
-.vtx .vl li.on::after{content:"";display:inline-block;width:.14em;height:.14em;margin-left:.06em;background:var(--dune);border-radius:50%}
-.vtx .vl li.nt{transition:none}
-.vtx .prs{display:grid;margin-top:14px;max-width:44ch}
-.vtx .pr{grid-area:1/1;margin:0;font-size:clamp(16px,1.5vw,18px);color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none;text-shadow:0 0 14px var(--bg),0 0 6px var(--bg)}
-.vtx .pr.on{opacity:1;transform:none;pointer-events:auto}
-.vtx .pr a{color:var(--green);font-weight:600;text-decoration:none;white-space:nowrap}
-.vtx .pr a:hover{text-decoration:underline;text-underline-offset:4px}
-.vtx .sl{margin-top:22px}
-
 /* home "clear": calm page, seasonal accents, one tangled line made clear */
 .vh{--s1:#2f5d3a;--s2:#e0a774}
 .vh[data-season=xmas]{--s1:#a8322d;--s2:#2f5d3a}
 .vh[data-season=summer]{--s1:#3d6fa3;--s2:#e2b33d}
 .vh[data-season=halloween]{--s1:#2a2620;--s2:#d9772b}
-.vi .clr .wrap{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center;padding:0 clamp(22px,8vw,120px)}
-.vi .clr .txt{position:relative;left:auto;top:auto;transform:none;max-width:600px}
-.clr .nm{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0 0 22px}
-.clr .sd{width:9px;height:9px;border-radius:50%;background:var(--s1);transition:background .6s}
-.clr .hl{font-size:clamp(30px,3.6vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.12;margin:0;color:var(--ink)}
-.clr .ln{height:64px;margin:6px 0 4px}
-.clr .roles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.clr .roles li{font-size:clamp(15px,1.35vw,17px);color:var(--muted);display:flex;align-items:center;gap:12px}
-.clr .roles li::before{content:"";width:18px;height:2px;background:var(--s2);flex:none;transition:background .6s}
-.vi .clr .sl{margin-top:30px}
-.clr .win{margin:0;align-self:center;position:relative}
-.clr .win img{display:block;width:100%;height:min(68vh,620px);object-fit:cover;filter:saturate(.92) sepia(.08)}
-.clr .win figcaption{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.clr .win figcaption::before{content:"";width:7px;height:7px;background:var(--s1);transition:background .6s}
-.clr .seas{position:absolute;z-index:4;left:clamp(22px,8vw,120px);bottom:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
-.clr .seas span{margin-right:4px;font-weight:600}
-.clr .seas button{font:inherit;font-size:12px;border:1px solid rgba(42,38,32,.18);background:transparent;color:var(--ink);padding:3px 9px;border-radius:999px;cursor:pointer}
-.clr .seas button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media (max-width:760px){
- .vi .world.clr{height:auto;min-height:100svh}
- .vi .clr .wrap{height:auto;grid-template-columns:1fr;align-content:start;gap:22px;padding:84px 22px 18px}
- .clr .win{order:-1}
- .clr .win img{height:26vh}
- .clr .ln{height:48px}
- .clr .seas{position:relative;left:auto;bottom:auto;padding:0 22px 24px}
-}
 
 /* home "I X robots": name, a slot-machine verb, centred menu with "Currently" previews */
 .vi .sl0 .txt{left:50%;top:48%;transform:translate(-50%,-50%);max-width:none;width:min(92vw,860px);text-align:center}
-.vi .sl0 .nm2{margin:0;font-size:clamp(44px,7.4vw,96px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink);text-shadow:0 0 24px var(--bg),0 0 10px var(--bg)}
-.vi .sl0 .ix{max-width:none;margin:14px 0 0;font-size:clamp(26px,3.6vw,46px);font-weight:500;letter-spacing:-.02em;color:var(--muted);display:block;text-shadow:0 0 18px var(--bg),0 0 8px var(--bg)}
+.vi .sl0 .nm2{margin:0;font-size:var(--fs-display);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink);text-shadow:0 0 24px var(--bg),0 0 10px var(--bg)}
+.vi .sl0 .ix{max-width:none;margin:14px 0 0;font-size:var(--fs-2xl);font-weight:500;letter-spacing:-.02em;color:var(--muted);display:block;text-shadow:0 0 18px var(--bg),0 0 8px var(--bg)}
 .vi .sl0 .ix .d{color:var(--ink);font-weight:800}
 .vi .sl0 .ix .dot{color:var(--dune);font-weight:800}
 .vi .sl0 .slot{font:inherit;color:var(--green);font-weight:700;background:none;border:0;padding:0;cursor:pointer;display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:-.215em;position:relative;transition:width .45s cubic-bezier(.2,.8,.2,1)}
@@ -276,7 +67,7 @@ ul{list-style:none;margin:0;padding:0}
 .vi .sl0 .reel span{display:block;height:1.8em;line-height:1.8em;white-space:nowrap}
 .vi .sl0 .reel.spin span{filter:blur(.6px)}
 .vi .sl0 .sn{margin-top:34px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 30px}
-.vi .sl0 .sn a{text-decoration:none;font-size:clamp(16px,1.5vw,19px);font-weight:600;color:var(--ink);transition:color .2s;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
+.vi .sl0 .sn a{text-decoration:none;font-size:var(--fs-base);font-weight:600;color:var(--ink);transition:color .2s;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
 .vi .sl0 .sn a:hover,.vi .sl0 .sn a.on{color:var(--green)}
 .vi .sl0 .pvs{position:relative;height:214px;margin-top:22px}
 .vi .sl0 .soc{margin:20px 0 0;display:flex;justify-content:center;gap:20px;max-width:none}
@@ -289,10 +80,10 @@ ul{list-style:none;margin:0;padding:0}
 .vi .sl0 .pm{width:180px;height:180px;overflow:hidden;background:var(--soft)}
 .vi .sl0 .pm img,.vi .sl0 .pm svg{width:100%;height:100%;object-fit:cover;display:block}
 .vi .sl0 .pv p{max-width:none;text-shadow:none}
-.vi .sl0 .pk{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-.vi .sl0 .ptt{margin:4px 0 6px;font-size:18px;font-weight:700;color:var(--ink);line-height:1.25}
-.vi .sl0 .pd{margin:0;font-size:14.5px;color:var(--muted);line-height:1.45}
-.vi .sl0 .pl{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--green)}
+.vi .sl0 .pk{margin:0;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.vi .sl0 .ptt{margin:4px 0 6px;font-size:var(--fs-base);font-weight:700;color:var(--ink);line-height:1.25}
+.vi .sl0 .pd{margin:0;font-size:var(--fs-sm);color:var(--muted);line-height:1.45}
+.vi .sl0 .pl{margin:8px 0 0;font-size:var(--fs-sm);font-weight:600;color:var(--green)}
 @media (max-width:760px),(hover:none){.vi .sl0 .pvs{display:none}}
 @media (max-width:760px){.vi .sl0 .sn{gap:10px 20px}}
 /* phones held upright: the home fits one screen and does not scroll (no "Currently" cards there).
@@ -313,90 +104,90 @@ body.inpage .pfld{display:block}
 .vp{position:relative;z-index:1}
 .vp .ph{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:26px clamp(20px,4vw,40px) 22px;position:relative}
 .vp .phw{position:relative;z-index:2;background:#f1e9da;border-bottom:1px solid rgba(42,38,32,.16);box-shadow:0 1px 0 rgba(42,38,32,.04)}
-.vp .nm{flex:none;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:.01em;margin-right:clamp(16px,4vw,48px)}.vp .sp{flex:1 1 0}.vp .ct{flex:none;white-space:nowrap;text-decoration:none;font-weight:700;font-size:16px;color:var(--cream,#f1e9da);background:var(--green);padding:9px 18px;border-radius:999px;border:2px solid var(--green);transition:background .2s,color .2s}.vp .ct:hover,.vp .ct.on{background:transparent;color:var(--green)}
+.vp .nm{flex:none;font-weight:800;font-size:var(--fs-lg);text-decoration:none;letter-spacing:.01em;margin-right:clamp(16px,4vw,48px)}.vp .sp{flex:1 1 0}.vp .ct{flex:none;white-space:nowrap;text-decoration:none;font-weight:700;font-size:var(--fs-base);color:var(--cream,#f1e9da);background:var(--green);padding:9px 18px;border-radius:999px;border:2px solid var(--green);transition:background .2s,color .2s}.vp .ct:hover,.vp .ct.on{background:transparent;color:var(--green)}
 .vp .pn{display:flex}.vp .pn a+a{margin-left:clamp(12px,2vw,26px)}
-.vp .pn a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:18px;color:var(--ink);transition:color .2s}
+.vp .pn a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:var(--fs-base);color:var(--ink);transition:color .2s}
 .vp .pn a:hover,.vp .pn a.on{color:var(--green)}
 .vp .pn a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .vp main{max-width:820px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 .vp .phd{padding:clamp(48px,8vw,88px) 0 32px}
-.vp .phd h1{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.vp .phd h1{font-size:var(--fs-display);font-weight:800;line-height:1;letter-spacing:-.02em}
 .vp .phd h1 span{color:var(--green)}
-.vp .phd p{margin-top:16px;font-size:18px;color:var(--muted);max-width:560px}
+.vp .phd p{margin-top:16px;font-size:var(--fs-base);color:var(--muted);max-width:560px}
 .vp .lt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s}
 .vp .lt:hover{border-color:var(--green)}
 .vp .cov{display:block;width:100%;height:100%;min-height:200px}
 .vp .ltx{padding:clamp(20px,3vw,32px)}
-.vp .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
-.vp .ltx h2{margin-top:10px;font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800}
+.vp .k{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.vp .ltx h2{margin-top:10px;font-size:var(--fs-xl);line-height:1.2;font-weight:800}
 .vp .ltx p:not(.k){margin-top:10px;color:var(--muted)}
 .vp .go{display:inline-block;margin-top:16px;font-weight:700;color:var(--green)}
 .vp .ls{padding:56px 0 24px}
-.vp .ls h2{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.vp .ls h2{font-size:var(--fs-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 .vp .ls h2 span{color:var(--faint);margin-left:8px;font-weight:600}
 .vp .rows a{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;background:rgba(241,233,218,.86)}
-.vp .rows .d{font-size:14px;color:var(--faint);font-variant-numeric:tabular-nums}
-.vp .rows .t{font-weight:600;font-size:17px;line-height:1.35;transition:color .2s}
-.vp .rows .s{font-size:14px;color:var(--muted);white-space:nowrap}
+.vp .rows .d{font-size:var(--fs-sm);color:var(--faint);font-variant-numeric:tabular-nums}
+.vp .rows .t{font-weight:600;font-size:var(--fs-base);line-height:1.35;transition:color .2s}
+.vp .rows .s{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
 .vp .rows a:hover .t{color:var(--green)}
 .vp .pf{max-width:820px;margin:64px auto 0;padding:28px clamp(20px,4vw,40px) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:600}
 .vp .pf nav{display:flex;gap:18px}.vp .pf a{text-decoration:none;color:var(--green)}
-.vp .todo{margin:18px 0;padding:10px 14px;border-left:4px solid var(--dune);background:#f7e7d6;font-size:14px;color:#6a4a2d}
+.vp .todo{margin:18px 0;padding:10px 14px;border-left:4px solid var(--dune);background:#f7e7d6;font-size:var(--fs-sm);color:#6a4a2d}
 /* article */
 .vart main{max-width:760px}
 .vart .ar{padding-top:28px;background:rgba(241,233,218,.9)}
 .vart .bk{font-weight:600;text-decoration:none;color:var(--green)}
 .vart .ac{margin:22px 0 28px;height:clamp(120px,18vw,180px);border-radius:4px;overflow:hidden}
-.vart .am{font-size:14px;color:var(--faint)}
-.vart h1{margin-top:10px;font-size:clamp(32px,5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.015em}
-.vart .lead{margin-top:16px;font-size:20px;color:var(--muted);line-height:1.5}
-.vart .pr{font-size:18px;line-height:1.75}
+.vart .am{font-size:var(--fs-sm);color:var(--faint)}
+.vart h1{margin-top:10px;font-size:var(--fs-2xl);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.vart .lead{margin-top:16px;font-size:var(--fs-lg);color:var(--muted);line-height:1.5}
+.vart .pr{font-size:var(--fs-base);line-height:1.75}
 .vart .pr p{margin:0 0 1.1em}
-.vart .pr h3{margin:1.8em 0 .6em;font-size:26px;line-height:1.25;font-weight:800}
+.vart .pr h3{margin:1.8em 0 .6em;font-size:var(--fs-xl);line-height:1.25;font-weight:800}
 .vart .pr h3::before{content:"";display:inline-block;width:14px;height:14px;background:var(--green);margin-right:12px;vertical-align:2px}
-.vart .pr h4{margin:1.4em 0 .4em;font-size:20px;font-weight:700}
+.vart .pr h4{margin:1.4em 0 .4em;font-size:var(--fs-lg);font-weight:700}
 .vart .pr ul{margin:0 0 1.2em;padding-left:0}
 .vart .pr li{position:relative;padding-left:24px;margin:.4em 0}
 .vart .pr li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--dune)}
 .vart .fg{margin:1.6em 0}.vart .fg svg.sv{display:block;width:100%;height:auto;border-radius:4px}.vart .fg img,.vart .fg video{display:block;width:100%;height:auto;border-radius:4px}
-.vart .fg figcaption{margin-top:8px;font-size:14px;color:var(--faint);line-height:1.45}
+.vart .fg figcaption{margin-top:8px;font-size:var(--fs-sm);color:var(--faint);line-height:1.45}
 .vart .fg.sd{float:right;width:44%;margin:.3em 0 1em 26px}
 .vart .fg video{width:auto;max-width:100%;max-height:72vh;margin:0 auto}.vart .fg:has(video) figcaption{text-align:center}
-.vart .stt{display:flex;align-items:flex-start;gap:8px;margin:0 0 1em;font-size:14px;font-weight:700;line-height:1.4;color:var(--muted)}.vart .stt::before{content:"";flex:none;width:9px;height:9px;margin-top:.38em;border-radius:50%;background:var(--faint)}.vart .stt.done::before{background:var(--green)}.vart .stt.now{color:var(--ink)}.vart .stt.now::before{background:var(--dune)}
+.vart .stt{display:flex;align-items:flex-start;gap:8px;margin:0 0 1em;font-size:var(--fs-sm);font-weight:700;line-height:1.4;color:var(--muted)}.vart .stt::before{content:"";flex:none;width:9px;height:9px;margin-top:.38em;border-radius:50%;background:var(--faint)}.vart .stt.done::before{background:var(--green)}.vart .stt.now{color:var(--ink)}.vart .stt.now::before{background:var(--dune)}
 .vart .pr ol{margin:0 0 1.2em;padding-left:1.4em}.vart .pr ol li{padding-left:6px}.vart .pr ol li::before{display:none}
-.vart .nt{font-size:15px;color:var(--muted)}
-.vart .rcp{margin:1.4em 0 1.8em;padding:16px 20px;background:rgba(224,167,116,.16);border-radius:6px}.vart .rcp .k{margin:0 0 4px}.vart .rcs svg.sv{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 14px;border-radius:4px}.vart .rcs ol{margin:4px 0 0;padding-left:1.4em;font-size:16px;line-height:1.55}.vart .rcp p:not(.k){margin:0;font-size:16px;line-height:1.55}
+.vart .nt{font-size:var(--fs-sm);color:var(--muted)}
+.vart .rcp{margin:1.4em 0 1.8em;padding:16px 20px;background:rgba(224,167,116,.16);border-radius:6px}.vart .rcp .k{margin:0 0 4px}.vart .rcs svg.sv{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 14px;border-radius:4px}.vart .rcs ol{margin:4px 0 0;padding-left:1.4em;font-size:var(--fs-base);line-height:1.55}.vart .rcp p:not(.k){margin:0;font-size:var(--fs-base);line-height:1.55}
 .vart .fol{clear:both;margin-top:40px;padding:20px 22px;background:var(--green-soft);border-radius:6px;display:grid;grid-template-columns:30px 1fr;gap:4px 14px;align-items:start}
 .vart .fol .fi{grid-row:span 2;width:30px;height:30px;color:var(--green)}.vart .fol .fi svg{display:block;width:100%;height:100%}
-.vart .fol p{margin:0;font-size:16px;line-height:1.5}
-.vart .fol a{font-weight:700;color:var(--green);text-decoration:none;font-size:16px}.vart .fol a:hover{text-decoration:underline}.vart .fol .fla{display:flex;flex-wrap:wrap;gap:6px 22px}.vart .fol .fx{font-weight:600;color:var(--muted)}
-.vart .src{clear:both;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.vart .fol p{margin:0;font-size:var(--fs-base);line-height:1.5}
+.vart .fol a{font-weight:700;color:var(--green);text-decoration:none;font-size:var(--fs-base)}.vart .fol a:hover{text-decoration:underline}.vart .fol .fla{display:flex;flex-wrap:wrap;gap:6px 22px}.vart .fol .fx{font-weight:600;color:var(--muted)}
+.vart .src{clear:both;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:var(--fs-sm)}
 .vart .src a,.vart .pr a{color:var(--green)}
-.vart .nx{display:block;margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-weight:700;font-size:18px}
-.vart .nx span{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+.vart .nx{display:block;margin-top:28px;padding:18px 20px;border:1px solid var(--line);border-radius:4px;text-decoration:none;font-weight:700;font-size:var(--fs-base)}
+.vart .nx span{display:block;font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
 .vart .nx:hover{border-color:var(--green)}
 @media (max-width:760px){
- .vp .ph{flex-wrap:wrap;gap:10px;padding-top:18px}.vp .nm{flex:1 1 auto;margin-right:0}.vp .pn{order:3;flex-basis:100%;overflow-x:auto}.vp .pn a{font-size:16px}.vp .sp{display:none}.vp .ct{padding:7px 14px;font-size:15px}.vp .pn{max-width:100%}.vp .pf nav{flex-wrap:wrap}
- .vp .pn a+a{margin-left:16px}.vp .pn{overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.vp .pn a{font-size:15px;white-space:nowrap}
+ .vp .ph{flex-wrap:wrap;gap:10px;padding-top:18px}.vp .nm{flex:1 1 auto;margin-right:0}.vp .pn{order:3;flex-basis:100%;overflow-x:auto}.vp .pn a{font-size:var(--fs-base)}.vp .sp{display:none}.vp .ct{padding:7px 14px;font-size:var(--fs-sm)}.vp .pn{max-width:100%}.vp .pf nav{flex-wrap:wrap}
+ .vp .pn a+a{margin-left:16px}.vp .pn{overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.vp .pn a{font-size:var(--fs-sm);white-space:nowrap}
  .vp .lt{grid-template-columns:1fr}.vp .lt .cov{min-height:150px;max-height:170px}
  .vp .rows a{grid-template-columns:1fr;gap:2px}.vp .rows .s{white-space:normal}
  .vart .fg.sd{float:none;width:100%;margin:1.4em 0}
- .vart .pr{font-size:17px}
+ .vart .pr{font-size:var(--fs-base)}
 }
 
 .vp img.cov{object-fit:cover}
 .vp .ac img.cov{height:100%}
 .vp .rows .rw{display:grid;grid-template-columns:120px 1fr;column-gap:18px;row-gap:2px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);background:rgba(241,233,218,.86)}
-.vp .rows .rw .d{color:var(--green);font-weight:700}.vp .rows .rw .s{grid-column:2;text-align:left;font-size:14px;color:var(--muted);white-space:normal}
+.vp .rows .rw .d{color:var(--green);font-weight:700}.vp .rows .rw .s{grid-column:2;text-align:left;font-size:var(--fs-sm);color:var(--muted);white-space:normal}
 .vart .gl{margin:20px 0 0}.vart .gl a{display:inline-block;margin:0 22px 8px 0;font-weight:700;color:var(--green);text-decoration:none;white-space:nowrap}
-.vart .tg{margin-top:28px;font-size:14px;color:var(--faint)}
+.vart .tg{margin-top:28px;font-size:var(--fs-sm);color:var(--faint)}
 .vart .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1.4em 0}.vart .shots img{width:100%;height:auto;border-radius:4px}
 .vart .cl li{display:block;padding:12px 0 12px 24px;border-bottom:1px solid var(--line);margin:0}
 .vart .cl li::before{top:1.15em}
 .vart .cl a{color:var(--ink);text-decoration:none}.vart .cl a:hover{color:var(--green)}
-.vart .cl .cm{display:block;font-size:13px;color:var(--faint)}.vart .cl .cx{display:block;font-size:16px;color:var(--muted);margin-top:4px}
+.vart .cl .cm{display:block;font-size:var(--fs-xs);color:var(--faint)}.vart .cl .cx{display:block;font-size:var(--fs-base);color:var(--muted);margin-top:4px}
 .vp .abt{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;background:rgba(241,233,218,.9)}
-.vp .abt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}.vp .abt p{margin-bottom:1em;font-size:18px;line-height:1.7}
+.vp .abt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}.vp .abt p{margin-bottom:1em;font-size:var(--fs-base);line-height:1.7}
 .vp main>.vart{background:rgba(241,233,218,.9);margin-top:24px}
 .vart h1+.pr,.vart .lead+.pr{margin-top:20px}
 .vp .wk{margin-top:28px}.vp .wk .pr h3{margin-top:0}
@@ -422,13 +213,13 @@ a.hv>.slh::before{transform:translate(calc(-50% - .2em),-50%) rotate(90deg);heig
 /* phone: name and Contact on one row, the sections on one line that scrolls sideways */
 @media (max-width:760px){
  .vp .ph{flex-wrap:wrap;column-gap:12px;row-gap:0;padding:14px 0 0}
- .vp .nm{order:1;flex:1 1 auto;margin:0;padding-left:20px;font-size:19px}
+ .vp .nm{order:1;flex:1 1 auto;margin:0;padding-left:20px;font-size:var(--fs-lg)}
  .vp .sp{display:none}
- .vp .ct{order:2;margin-right:20px;padding:7px 14px;font-size:15px}
+ .vp .ct{order:2;margin-right:20px;padding:7px 14px;font-size:var(--fs-sm)}
  .vp .pn{order:3;position:relative;flex:0 0 100%;max-width:100%;margin:8px 0 0!important;padding:6px 24px 12px 20px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent)}
  .vp .pn::-webkit-scrollbar{display:none}
- .vp .pn a{flex:none;font-size:16px;padding:4px 0;scroll-snap-align:center}
+ .vp .pn a{flex:none;font-size:var(--fs-base);padding:4px 0;scroll-snap-align:center}
  .vp .pn a+a{margin-left:22px!important}
  .vp .pn::after{content:"";flex:0 0 4px}
 }
@@ -448,12 +239,12 @@ a.hv>.slh::before{transform:translate(calc(-50% - .2em),-50%) rotate(90deg);heig
 .lbx{position:fixed;inset:0;z-index:200;background:rgba(42,38,32,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw;cursor:zoom-out}
 .lbx.on{display:flex}
 .lbx img{max-width:100%;max-height:84vh;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.lbx p{margin:12px 0 0;color:#f1e9da;font-size:15px;text-align:center}
-.lbx button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(241,233,218,.14);color:#f1e9da;border:0;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+.lbx p{margin:12px 0 0;color:#f1e9da;font-size:var(--fs-sm);text-align:center}
+.lbx button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(241,233,218,.14);color:#f1e9da;border:0;width:46px;height:46px;border-radius:50%;font-size:var(--fs-lg);cursor:pointer}
 .lbx .lp{left:2vw}.lbx .ln{right:2vw}.lbx .lx{top:3vh;right:2vw;transform:none}
 </style></head>
 <body>
-<div class="v vi vs" id="vs" data-v="s" data-scene="slot"><section class="world sl0"><canvas class="cv" aria-hidden="true"></canvas><div class="txt"><h2 class="nm2">Hugo Turlet</h2><p class="ix"><span class="d">I</span> <span class="slot" role="button" tabindex="0" data-words="build explain love demystify deploy fact-check open-source" aria-label="Spin again" title="Spin again"><span class="reel"><span>open-source</span></span></span> <span class="d">robots</span><span class="dot">.</span></p><nav class="sn"><a href="work/" data-p="0"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/" data-p="1"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/" data-p="2"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/" data-p="3"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" data-p="4"><span class="slh" aria-hidden="true"></span>talks</a><a href="about/" data-p="5"><span class="slh" aria-hidden="true"></span>about</a></nav><p class="soc"><a href="https://www.linkedin.com/in/hugo-turlet/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM4.85 6.7a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0zM5.1 9.4h3v9.6h-3zM10.5 9.4h2.9v1.35c.45-.85 1.55-1.65 3.15-1.65 3.05 0 3.6 2 3.6 4.6V19h-3v-4.75c0-1.15-.05-2.6-1.6-2.6-1.6 0-1.85 1.25-1.85 2.5V19h-3.2z"/></svg></a><a href="https://x.com/hugoturlet" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.youtube.com/@hugoturlet" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://github.com/HTurlet15" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://huggingface.co/HTurlet15" target="_blank" rel="noopener" aria-label="Hugging Face" title="Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a></p><div class="pvs"><div class="pv" data-p="0"><div class="pm"><img src="img/sq-work.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Currently</p><p class="ptt">Robotics practice lead at Osedea</p><p class="pd">Robots deployed in mining, oil and gas, manufacturing and pharma, from the first need to trained teams.</p><p class="pl">Click to learn more!</p></div></div><div class="pv" data-p="1"><div class="pm"><img src="img/sq-projects.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Currently</p><p class="ptt">Reachy Alive</p><p class="pd">A Reachy Mini that seems alive: it breathes, stretches and reacts to touch, sound and faces.</p><p class="pl">Click to learn more!</p></div></div><div class="pv" data-p="2"><div class="pm"><img src="img/sq-blog-explain.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Latest</p><p class="ptt">How I explain hard things simply</p><p class="pd">My seven-step recipe to explain anything, tested on gravity, ChatGPT and robots.</p><p class="pl">Click to learn more!</p></div></div><div class="pv" data-p="3"><div class="pm"><img src="img/sq-radio.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Currently</p><p class="ptt">Columnist on 20 ans branchés, CIBL 101.5</p><p class="pd">Latest episode, Dec 7, 2026: How do you teach a robot something?</p><p class="pl">Click to learn more!</p></div></div><div class="pv" data-p="4"><div class="pm"><img src="img/sq-talks.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Next</p><p class="ptt">Physical AI Meetup, Jan 27, 2027</p><p class="pd">Purpose-Built for People: The Invisible Metrics of Robot Adoption. Voxel51 × CoreWeave, online.</p><p class="pl">Click to learn more!</p></div></div><div class="pv" data-p="5"><div class="pm"><img src="img/sq-about.jpg" alt="" loading="lazy"></div><div class="pt"><p class="pk">Hello</p><p class="ptt">Hugo Turlet, robotics engineer in Montreal</p><p class="pd">Centrale Nantes, two years on production lines, then robots that help people.</p><p class="pl">Click to learn more!</p></div></div></div></div></section></div>
+<div class="v vi vs" id="vs" data-v="s" data-scene="slot"><section class="world sl0"><canvas class="cv" aria-hidden="true"></canvas><div class="txt"><h2 class="nm2">Hugo Turlet</h2><p class="ix"><span class="d">I</span> <span class="slot" role="button" tabindex="0" data-words="build explain love demystify deploy fact-check open-source" aria-label="Spin again" title="Spin again"><span class="reel"><span>open-source</span></span></span> <span class="d">robots</span><span class="dot">.</span></p><nav class="sn"><a href="work/" data-p="0"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/" data-p="1"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/" data-p="2"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/" data-p="3"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" data-p="4"><span class="slh" aria-hidden="true"></span>talks</a><a href="about/" data-p="5"><span class="slh" aria-hidden="true"></span>about</a></nav><p class="soc"><a href="https://www.linkedin.com/in/hugo-turlet/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 0h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM4.85 6.7a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0-3.5 0zM5.1 9.4h3v9.6h-3zM10.5 9.4h2.9v1.35c.45-.85 1.55-1.65 3.15-1.65 3.05 0 3.6 2 3.6 4.6V19h-3v-4.75c0-1.15-.05-2.6-1.6-2.6-1.6 0-1.85 1.25-1.85 2.5V19h-3.2z"/></svg></a><a href="https://x.com/hugoturlet" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.youtube.com/@hugoturlet" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://github.com/HTurlet15" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://huggingface.co/HTurlet15" target="_blank" rel="noopener" aria-label="Hugging Face" title="Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg></a></p><div class="pvs"><div class="pv" data-p="0"><div class="pm"><img src="img/sq-work.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">Robotics practice lead at Osedea</p><p class="pd">Robots deployed in mining, oil and gas, manufacturing and pharma, from the first need to trained teams.</p><p class="pl">Click to see my work</p></div></div><div class="pv" data-p="1"><div class="pm"><img src="img/sq-projects.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">Reachy Alive</p><p class="pd">A Reachy Mini that seems alive: it breathes, stretches and reacts to touch, sound and faces.</p><p class="pl">Click to see my projects</p></div></div><div class="pv" data-p="2"><div class="pm"><img src="img/sq-blog-explain.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">How I explain hard things simply</p><p class="pd">My seven-step recipe to explain anything, tested on gravity, ChatGPT and robots.</p><p class="pl">Click to read the blog</p></div></div><div class="pv" data-p="3"><div class="pm"><img src="img/sq-radio.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">Columnist on 20 ans branchés, CIBL 101.5</p><p class="pd">Latest episode, Dec 7, 2026: How do you teach a robot something?</p><p class="pl">Click to hear my episodes</p></div></div><div class="pv" data-p="4"><div class="pm"><img src="img/sq-talks.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">Physical AI Meetup, Jan 27, 2027</p><p class="pd">Purpose-Built for People: The Invisible Metrics of Robot Adoption. Voxel51 × CoreWeave, online.</p><p class="pl">Click to see my talks</p></div></div><div class="pv" data-p="5"><div class="pm"><img src="img/sq-about.jpg" alt="" loading="lazy"></div><div class="pt"><p class="ptt">Hugo Turlet, robotics engineer in Montreal</p><p class="pd">Centrale Nantes, two years on production lines, then robots that help people.</p><p class="pl">Click to read about me</p></div></div></div></div></section></div>
 
 
 <canvas class="pfld" aria-hidden="true"></canvas><div class="v vp " id="pg-blog" data-v="blog"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/"><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><section class="phd"><h1><span>/</span>blog</h1><p>Where robotics and AI are heading, what I see in the field, and what I build.</p></section><a class="lt" href="blog/how-i-explain-hard-things-simply/"><img class="cov" src="img/articles/explain-cover-v2.png" alt="" loading="lazy" style="object-position:0% 50%"><div class="ltx"><p class="k">Latest · Dec 23, 2026</p><h2>How I explain hard things simply: a recipe in seven steps</h2><p>Explaining well is a rare skill, but not a gift. My seven-step recipe, built one brick at a time, then tested on gravity, ChatGPT and robots.</p><span class="go">Read the article →</span></div></a><section class="ls"><h2>All articles<span>[7]</span></h2><ul class="rows"><li><a href="blog/how-i-explain-hard-things-simply/"><span class="d">Dec 23, 2026</span><span class="t">How I explain hard things simply: a recipe in seven steps</span><span class="s">13 min read</span></a></li><li><a href="blog/bring-reachy-mini-to-life/"><span class="d">Dec 18, 2026</span><span class="t">How I’m trying to bring Reachy Mini to life</span><span class="s">7 min read</span></a></li><li><a href="blog/brains-of-future-robots/"><span class="d">Aug 11, 2026</span><span class="t">Who will control the brains of future robots?</span><span class="s">3 min read</span></a></li><li><a href="https://www.osedea.com/insight/custom-vs-standard-robotics-which-solution-fits-your-business" target="_blank" rel="noopener"><span class="d">May 1, 2026</span><span class="t">Custom vs. standard robotics: which solution fits your business?</span><span class="s">Osedea blog ↗</span></a></li><li><a href="blog/what-can-humanoids-really-do/"><span class="d">Mar 18, 2026</span><span class="t">What can humanoid robots really do?</span><span class="s">4 min read</span></a></li><li><a href="blog/ces-2026/"><span class="d">Jan 13, 2026</span><span class="t">CES 2026: robotics’ ChatGPT moment?</span><span class="s">7 min read</span></a></li><li><a href="https://www.osedea.com/insight/are-we-ready-to-live-with-humanoid-robots" target="_blank" rel="noopener"><span class="d">Oct 9, 2025</span><span class="t">Are we ready to live with humanoid robots?</span><span class="s">Osedea blog ↗</span></a></li></ul></section></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
@@ -474,7 +265,7 @@ a.hv>.slh::before{transform:translate(calc(-50% - .2em),-50%) rotate(90deg);heig
 <div class="v vp vart" id="pg-projects--cohere-labs-open-science-community" data-v="projects/cohere-labs-open-science-community"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/"><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="projects/">← /projects</a><p class="am">Ongoing</p><h1>Cohere Labs Open Science Community</h1><div class="pr"><p>Local AI and Embodied AI groups. Regular meetings, trainings and paper reading.</p></div><p class="gl"><a href="https://cohere.com/research/open-science" target="_blank" rel="noopener">Community ↗</a></p><a class="nx" href="projects/reachy-alive/"><span>Next</span>Reachy Alive →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
 <div class="v vp " id="pg-radio" data-v="radio"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/"><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><section class="phd"><h1><span>/</span>radio</h1><p>Robotics explained for everyone. I'm a regular robotics and AI columnist on 20 ans branchés, on CIBL 101.5 in Montreal. All episodes are in French for now.</p></section><a class="lt sq rad" href="https://open.spotify.com/episode/1sUcfhjF8MkIqOQ7F0tnaL" target="_blank" rel="noopener"><img class="cov" src="img/radio-cibl.jpg" alt="" loading="lazy"><div class="ltx"><p class="k">Latest · Dec 7, 2026</p><h2>How do you teach a robot something?</h2><p>How robots learn a new task: the main training methods, each with an example, and why data is so much scarcer in robotics than for chatbots.</p><span class="go">Listen on Spotify ↗</span></div></a><section class="ls"><h2>All episodes<span>[8]</span></h2><ul class="rows"><li><a href="https://open.spotify.com/episode/0hFOfUwMI9VKtCFqbOMkHO" target=_blank rel=noopener><span class="d">Nov 23, 2026</span><span class="t">3 ways to hack a robot, and the open-source bet</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://podcasts.apple.com/ca/podcast/20-ans-branch%C3%A9s-11-09-2026-08-00/id1780341099?i=1000800770807&amp;l=fr-CA" target=_blank rel=noopener><span class="d">Nov 9, 2026</span><span class="t">Who decides which tasks go to robots? The 3D rule: dull, dirty, dangerous</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://open.spotify.com/episode/09nVGzgLodDHxD7ejt3R5e" target=_blank rel=noopener><span class="d">Nov 2, 2026</span><span class="t">AI agents: what they really do and what still breaks</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://open.spotify.com/episode/7CR4yd0cWzncdv8zbBXazZ" target=_blank rel=noopener><span class="d">Oct 26, 2026</span><span class="t">What are robot competitions for?</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://open.spotify.com/episode/3I7ovlrBO32BP4LH1Q9apb" target=_blank rel=noopener><span class="d">Oct 12, 2026</span><span class="t">Robots are already here: myth vs reality</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://open.spotify.com/episode/2xK0xGHjvpMGhQMy3W0W3u" target=_blank rel=noopener><span class="d">Sep 28, 2026</span><span class="t">Humanoid robots: revolution or smoke and mirrors?</span><span class="s">20 ans branchés ↗</span></a></li><li><a href="https://open.spotify.com/episode/3gD4Finwpy55dzgr8WzDRG" target=_blank rel=noopener><span class="d">Apr 29, 2026</span><span class="t">What is robotics? Its history, and where AI stands today</span><span class="s">Curio-Cité ↗</span></a></li><li><a href="https://omny.fm/shows/ca-tient-la-route/est-ce-que-les-robots-vont-prendre-la-place-des-travailleurs-de-l-automobile" target=_blank rel=noopener><span class="d">Feb 12, 2026</span><span class="t">Will robots replace auto workers?</span><span class="s">Ça tient la route ↗</span></a></li></ul></section></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
 <div class="v vp " id="pg-talks" data-v="talks"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><section class="phd"><h1><span>/</span>talks</h1><p>My public talks, and the other places where I've presented my work.</p></section><a class="lt" href="talks/physical-ai-meetup/"><img class="cov" src="img/voxel51-card.jpg" alt="" loading="lazy" style="object-position:50% 0"><div class="ltx"><p class="k">Next · Jan 27, 2027</p><h2>Purpose-Built for People: The Invisible Metrics of Robot Adoption</h2><p>Voxel51 × CoreWeave, online</p><span class="go">See the talk →</span></div></a><section class="ls"><h2>Past<span>[5]</span></h2><ul class="rows"><li><a href="talks/manufacturing-roundtable/"><span class="d">Nov 5, 2026</span><span class="t">Manufacturing Roundtable</span><span class="s">Worcester Regional Chamber of Commerce, near Boston</span></a></li><li><a href="talks/physical-ai-night/"><span class="d">Nov 17, 2026</span><span class="t">Physical AI Night</span><span class="s">Mila, Montreal</span></a></li><li><a href="talks/folie-technique/"><span class="d">Summer 2026</span><span class="t">Folie Technique</span><span class="s">Mila, Montreal</span></a></li><li><a href="talks/smart-factory-by-deloitte/"><span class="d">2025 – now</span><span class="t">Smart Factory by Deloitte</span><span class="s">Montreal</span></a></li><li><a href="talks/all-in/"><span class="d">2025 and 2026</span><span class="t">All In</span><span class="s">Montreal</span></a></li></ul></section></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
-<div class="v vp vart" id="pg-talks--physical-ai-meetup" data-v="talks/physical-ai-meetup"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="talks/">← /talks</a><div class="ac"><img class="cov" src="img/voxel51-card.jpg" alt="Event card for the Physical AI Meetup: Hugo Turlet, Osedea, talk &quot;Purpose-Built for People: The Invisible Metrics of Robot Adoption&quot;, January 27, 2027, online" width="520" height="650"></div><p class="am">Jan 27, 2027 · Voxel51 × CoreWeave, online · With research · Upcoming</p><h1>Physical AI Meetup</h1><p class="lead">Purpose-Built for People: The Invisible Metrics of Robot Adoption</p><div class="pr"><h3>Abstract</h3><p>Your robot works. Accuracy is 0.1 mm, uptime is 24/7, the demo was flawless. Six months later, it sits switched off in a corner of the plant.</p><p>Robotics projects rarely fail on engineering metrics. They fail on the ones nobody measures: how much operators trust the robot, how a single bug is perceived, whether the robot solves the real bottleneck. Purpose-built robots have an edge here: designed around operators&#39; real pain points, they start with trust instead of fighting for it.</p><p>Drawing on deployments in mining, oil and gas, manufacturing and pharma, Hugo Turlet walks through a real ROI breakdown, from OEE to adoption, and shows which hidden factors purpose-built design can move. Attendees will leave with a short list of invisible metrics, how to measure them, and how purpose-built design can move them.</p><h3>What is Voxel51?</h3><p>Voxel51 builds tools for the data behind visual and physical AI, and is best known for FiftyOne, its open-source toolkit for exploring and curating image, video and sensor datasets. This online meetup, co-presented with CoreWeave, is about purpose-built robots: how specialized robots go from prototype to systems people trust and use.</p><h3>The checklist from the talk</h3><p>The 50 invisible factors from the talk, each with how to measure it and who can move it, with a PDF and a spreadsheet to download.</p><style>.vart .pr a.ck{color:var(--cream,#f1e9da)}.vart .pr a.ck:hover{color:var(--green)}</style><p style="margin-top:16px"><a class="ct ck" href="/metrics/">Open the checklist →</a></p><h3>Watch the recording</h3><p class="soon">Coming soon: the recording will be here after the talk on January 27, 2027.</p></div><p class="gl"><a href="https://lnkd.in/ezTgy4rf" target="_blank" rel="noopener">Sign up ↗</a></p><a class="nx" href="talks/manufacturing-roundtable/"><span>Next</span>Manufacturing Roundtable →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
+<div class="v vp vart" id="pg-talks--physical-ai-meetup" data-v="talks/physical-ai-meetup"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="talks/">← /talks</a><div class="ac"><img class="cov" src="img/voxel51-card.jpg" alt="Event card for the Physical AI Meetup: Hugo Turlet, Osedea, talk &quot;Purpose-Built for People: The Invisible Metrics of Robot Adoption&quot;, January 27, 2027, online" width="520" height="650"></div><p class="am">Jan 27, 2027 · Voxel51 × CoreWeave, online · With research · Upcoming</p><h1>Physical AI Meetup</h1><p class="lead">Purpose-Built for People: The Invisible Metrics of Robot Adoption</p><div class="pr"><p style="margin:0 0 4px"><a class="ct ck" href="https://lnkd.in/ezTgy4rf" target="_blank" rel="noopener">Sign up ↗</a></p><h3>Abstract</h3><p>Your robot works. Accuracy is 0.1 mm, uptime is 24/7, the demo was flawless. Six months later, it sits switched off in a corner of the plant.</p><p>Robotics projects rarely fail on engineering metrics. They fail on the ones nobody measures: how much operators trust the robot, how a single bug is perceived, whether the robot solves the real bottleneck. Purpose-built robots have an edge here: designed around operators&#39; real pain points, they start with trust instead of fighting for it.</p><p>Drawing on deployments in mining, oil and gas, manufacturing and pharma, Hugo Turlet walks through a real ROI breakdown, from OEE to adoption, and shows which hidden factors purpose-built design can move. Attendees will leave with a short list of invisible metrics, how to measure them, and how purpose-built design can move them.</p><h3>What is Voxel51?</h3><p>Voxel51 builds tools for the data behind visual and physical AI, and is best known for FiftyOne, its open-source toolkit for exploring and curating image, video and sensor datasets. This online meetup, co-presented with CoreWeave, is about purpose-built robots: how specialized robots go from prototype to systems people trust and use.</p><h3>The checklist from the talk</h3><p>The 50 invisible factors from the talk, each with how to measure it and who can move it, with a PDF and a spreadsheet to download.</p><style>.vart .pr a.ck{color:var(--cream,#f1e9da)}.vart .pr a.ck:hover{color:var(--green)}</style><p style="margin-top:16px"><a class="ct ck" href="/metrics/">Open the checklist →</a></p><h3>Watch the recording</h3><p class="soon">Coming soon: the recording will be here after the talk on January 27, 2027.</p></div><a class="nx" href="talks/manufacturing-roundtable/"><span>Next</span>Manufacturing Roundtable →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
 <div class="v vp vart" id="pg-talks--manufacturing-roundtable" data-v="talks/manufacturing-roundtable"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="talks/">← /talks</a><div class="ac"><img class="cov wide" src="img/panel-1.jpg" alt="The panel in front of the room in Worcester" loading="lazy" style="object-position:62% 50%"></div><p class="am">Nov 5, 2026 · Worcester Regional Chamber of Commerce, near Boston · With industry</p><h1>Manufacturing Roundtable</h1><p class="lead">Smart Automation in Action: Robotics, Productivity and Cross-Border Innovation</p><div class="pr"><p>A panel for manufacturers at the Worcester Regional Chamber of Commerce, in central Massachusetts. I spoke for Osedea, one of three Québec companies invited, about where robotics and AI really fit on a factory floor today: how to bring robots in, how to bring employees along, and how to tell a mature technology from one that is not ready yet.</p><h3>Watch the recording</h3><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/Es2kdP-hj5o" title="My answers on the Manufacturing Roundtable panel in Worcester" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><p class="nt">My answers only, 13 minutes, with subtitles. <a href="https://youtu.be/Es2kdP-hj5o" target="_blank" rel="noopener">Watch it on YouTube</a></p><figure class="fg"><img src="img/panel-hugo.jpg" alt="Hugo answering a question on the panel" loading="lazy" width="1600" height="1067"><figcaption>Hugo answering a question on the panel</figcaption></figure><h3>The context</h3><p>Every quarter, the Worcester Regional Chamber of Commerce runs a Manufacturing Roundtable: manufacturers from the region and the companies that serve them meet to compare notes on operations, hiring and new technology. For this edition, the topic was smart automation and cross-border innovation, and the Chamber invited three Québec companies, through the Québec delegation in Boston. Osedea was one of them, and since the topic was robotics, I was the one who went.</p><h3>What the moderator asked</h3><ul><li>Why do people come to your company to talk about robotics and AI?</li><li>Osedea works where AI meets robotics. How does AI change what robots can do, especially for manufacturers?</li><li>Can you walk us through some applications of Spot, and what they tell you about what autonomous robots can do today?</li><li>How do you tell the robots that are ready for industry from what is still science fiction or R&amp;D?</li><li>How do you keep up with robotics and AI, given how fast they move?</li></ul><p>Then the manufacturers in the room asked their own questions.</p><h3>What I said</h3><ul><li><strong>Why people come to us:</strong> curiosity, because the market moves so fast that it is hard to follow, and safety, to put robots on dangerous tasks in mining or oil and gas. The question is no longer “can a robot do it?” but “how do I get my team to accept it?”</li><li><strong>What AI changes:</strong> who writes the robot’s rules. Engineers used to script every case by hand; now robots learn from data, so they can work around people instead of inside cages. That said, AI is not needed everywhere.</li><li><strong>Spot:</strong> an autonomous mobile platform. Instead of fixed sensors everywhere, Spot carries them to the equipment: thermal imaging for overheating motors, gas leaks, partial discharge, bearing failures.</li><li><strong>Ready or still R&amp;D:</strong> keeping up is a full-time job. Spot was a pilot when I started with it in 2022 and is mature today, and you only learn that by working with these robots every day. Either someone on your team owns that watch, or you ask experts.</li><li><strong>Competitiveness:</strong> the gap between large companies and small ones is already there and growing, in budget but above all in access to knowledge. Small manufacturers need to hear that not everything is expensive and that quick wins exist. Better to start now.</li><li><strong>How I keep up:</strong> one hour a day reading papers, newsletters and research.</li><li><strong>Cobots left in a corner:</strong> a robotics project is only done when it works and people accept it. Start from the bottlenecks your employees name, then choose the technology. Change management starts before the robot arrives.</li><li><strong>What government can do:</strong> I see differences by company size more than by sector. Help small companies with knowledge and support to deploy a first robot, so they see the value and build from there.</li></ul><h3>More photos</h3><div class="gal"><a href="img/g/wor-1519.jpg" class="gl" data-cap="The panelists and the moderator after the panel"><img src="img/g/wor-1519-t.jpg" alt="The panelists and the moderator after the panel" loading="lazy"></a><a href="img/g/wor-4765.jpg" class="gl" data-cap="The moderator opening the panel"><img src="img/g/wor-4765-t.jpg" alt="The moderator opening the panel" loading="lazy"></a><a href="img/g/wor-1500.jpg" class="gl" data-cap="The room before the panel"><img src="img/g/wor-1500-t.jpg" alt="The room before the panel" loading="lazy"></a></div></div><a class="nx" href="talks/physical-ai-night/"><span>Next</span>Physical AI Night →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
 <div class="v vp vart" id="pg-talks--physical-ai-night" data-v="talks/physical-ai-night"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="talks/">← /talks</a><div class="ac"><img class="cov wide" src="img/physicalai-2.jpg" alt="Hugo presenting Spot to a group at Physical AI Night" loading="lazy" style="object-position:40% 40%"></div><p class="am">Nov 17, 2026 · Mila, Montreal · With research</p><h1>Physical AI Night</h1><div class="pr"><p>An evening on Physical AI, the AI that leaves the screen to act in the real world, at Mila, Montreal’s AI research institute. It was organized by Worldwide Robotics Hub with Mila’s support, and Osedea was one of the eight companies showing their technology. I came with Spot.</p><h3>The evening</h3><p>Physical AI is the step from AI that lives on a screen to AI that perceives and acts in the physical world: robot arms, mobile robots, humanoids. On November 17, 2026, Montreal&#x27;s robotics community (researchers, founders, engineers, investors and students) gathered to talk about it. Two startups presented, then a panel brought together Glen Berseth (Université de Montréal and Mila), Charles Deguire (Kinova), Gregory Dudek (Independent Robotics and McGill) and Colin Gallacher (Haply Robotics).</p><h3>What I did there</h3><p>I came for Osedea, with Spot, for the showcase around the panel. Showing researchers what industry can already do with robots was only half of it. The real point was to connect industry and research. I presented what we build at Osedea, then we talked: the best current models, world models, Physical AI, how robotics gets funded, humanoids, and the bottlenecks that still slow robots down outside the lab. I brought the view from the field, the researchers brought the newest science, and the exchange went both ways.</p><h3>More photos</h3><div class="gal"><a href="img/g/pai-8208.jpg" class="gl" data-cap="Hugo explaining Spot and its tablet to visitors"><img src="img/g/pai-8208-t.jpg" alt="Hugo explaining Spot and its tablet to visitors" loading="lazy"></a><a href="img/g/pai-7890.jpg" class="gl" data-cap="Talking with two guests"><img src="img/g/pai-7890-t.jpg" alt="Talking with two guests" loading="lazy"></a><a href="img/g/pai-7893.jpg" class="gl" data-cap="Hugo with two guests and Spot"><img src="img/g/pai-7893-t.jpg" alt="Hugo with two guests and Spot" loading="lazy"></a><a href="img/g/pai-7913.jpg" class="gl" data-cap="Answering a guest’s question"><img src="img/g/pai-7913-t.jpg" alt="Answering a guest’s question" loading="lazy"></a><a href="img/g/pai-8068.jpg" class="gl" data-cap="Spot up close"><img src="img/g/pai-8068-t.jpg" alt="Spot up close" loading="lazy"></a><a href="img/g/pai-8134.jpg" class="gl" data-cap="The audience in the hall at Mila"><img src="img/g/pai-8134-t.jpg" alt="The audience in the hall at Mila" loading="lazy"></a><a href="img/g/pai-8128.jpg" class="gl" data-cap="The hall during the panel"><img src="img/g/pai-8128-t.jpg" alt="The hall during the panel" loading="lazy"></a></div></div><a class="nx" href="talks/folie-technique/"><span>Next</span>Folie Technique →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
 <div class="v vp vart" id="pg-talks--folie-technique" data-v="talks/folie-technique"><div class="phw"><header class="ph"><a class="nm" href="./">Hugo Turlet</a><nav class="pn" aria-label="Sections"><a href="work/"><span class="slh" aria-hidden="true"></span>work</a><a href="projects/"><span class="slh" aria-hidden="true"></span>projects</a><a href="blog/"><span class="slh" aria-hidden="true"></span>blog</a><a href="radio/"><span class="slh" aria-hidden="true"></span>radio</a><a href="talks/" class=on aria-current=page><span class="slh" aria-hidden="true"></span>talks</a><a href="about/"><span class="slh" aria-hidden="true"></span>about</a></nav><span class="sp" aria-hidden="true"></span><a class="ct" href="contact/">Contact</a></header></div><main><article class="ar"><a class="bk" href="talks/">← /talks</a><div class="ac"><img class="cov wide" src="img/folies-1.jpg" alt="Hugo giving a talk to young people at Folie Technique" loading="lazy"></div><p class="am">Summer 2026 · Mila, Montreal · For the public</p><h1>Folie Technique</h1><div class="pr"><p>Two sessions introducing robotics to 5 to 17 year olds at Folie Technique, Polytechnique Montréal’s science day camp, during the days the camp spent at Mila. I brought a Reachy Mini.</p><figure class="fg"><img src="img/folies-reachy.jpg" alt="Hugo showing a Reachy Mini robot to young people" loading="lazy" width="1600" height="1200"><figcaption>Hugo showing a Reachy Mini robot to young people</figcaption></figure><h3>The camp</h3><p>Folie Technique has run science day camps at Polytechnique Montréal since 1991, and presents itself as the oldest science camp in Canada. Every summer, hundreds of young people, from 5 to 17, spend their weeks on a theme: physics, electricity, programming and more. They write code, fly drones through obstacle courses, and often take home something they built. The goal is to get kids curious about science and engineering early, sometimes early enough to shape what they study later. For a few days, the camp came to Mila, Montreal&#x27;s AI research institute, and that&#x27;s where I met them.</p><h3>My sessions</h3><p>I gave two sessions to introduce robotics: what a robot actually is, what my job looks like, and how I ended up doing it. Then a Reachy Mini demo, because a small robot that turns its head toward you says more than any slide.</p></div><a class="nx" href="talks/smart-factory-by-deloitte/"><span>Next</span>Smart Factory by Deloitte →</a></article></main><footer class="pf"><p>Let’s talk about robots that help.</p><nav><a href="mailto:hello@hugoturlet.com">Email</a><a href="https://www.linkedin.com/in/hugo-turlet/">LinkedIn</a><a href="https://x.com/hugoturlet">X</a><a href="https://www.youtube.com/@hugoturlet">YouTube</a><a href="https://github.com/HTurlet15">GitHub</a><a href="https://huggingface.co/HTurlet15">Hugging Face</a></nav></footer></div>
